@@ -17,6 +17,7 @@ import {
   GENERAL_WIDGET_TABLET_COLLAPSED_H,
 } from "../../design-system/GeneralWidget/generalWidgetScroll";
 import { useProjectPageScroll } from "./useProjectPageScroll";
+import { ProjectPageDesktop } from "./ProjectPageDesktop";
 import styles from "./ProjectPage.module.css";
 
 /**
@@ -104,7 +105,7 @@ function useIsTablet(): boolean {
   );
 }
 
-export function ProjectPage() {
+function ProjectPageCompact() {
   const isTablet = useIsTablet();
   const menuRef = useRef<HTMLElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -427,4 +428,23 @@ export function ProjectPage() {
       </button>
     </div>
   );
+}
+
+/** Desktop (Figma Project Page 915:15189) від 75rem; нижче — мобільний/планшетний макет. */
+const DESKTOP_QUERY = "(min-width: 75rem)";
+
+function useIsDesktop(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(DESKTOP_QUERY);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false,
+  );
+}
+
+export function ProjectPage() {
+  return useIsDesktop() ? <ProjectPageDesktop /> : <ProjectPageCompact />;
 }
