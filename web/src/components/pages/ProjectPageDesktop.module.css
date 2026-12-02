@@ -37,7 +37,7 @@
 
 .widget {
   --widget-top: 7.5rem;
-  --widget-bottom: var(--space-large);
+  --widget-bottom: 0px;
 
   position: sticky;
   top: var(--widget-top);
@@ -56,7 +56,8 @@
 /* Компактна форма: сума й кнопки одразу під вкладками, щоб усе влазило без скролу */
 .widget [class*="_form_"] {
   gap: var(--space-medium);
-  padding-block: var(--space-medium);
+  /* Зверху більше — бейдж «Найдієвіше» виступає над чипом і не має торкатись шапки */
+  padding-block: var(--space-2xlarge) var(--space-medium);
 }
 
 .widget [class*="_stablePane_"],
@@ -510,3 +511,9 @@
 }
 
 .sisterRow { display: flex; gap: var(--spacing-card-medium); }
+
+/* Заголовок у зменшеній шапці віджета — дрібніший за дефолтні 24px */
+.widget [class*="_progressTitleScroll_"] {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}

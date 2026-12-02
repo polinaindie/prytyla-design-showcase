@@ -143,13 +143,13 @@ function useIsLaptop(): boolean {
 }
 
 /**
- * Висота вʼюпорту, від якої повна картка (фото 374 + форма) вміщається: верх 120 + низ 16 + висота картки.
+ * Висота вʼюпорту, від якої повна картка (фото 374 + форма) вміщається: верх 120 + висота картки.
  * Нижче — зменшена шапка (Figma 287:15090 «Short»): мініатюра + заголовок + прогрес.
  */
 const WIDGET_FULL_FIT_H: Record<GeneralWidgetPaymentTab, number> = {
-  once: 940,
-  subscription: 1030,
-  paymentInfo: 1060,
+  once: 934,
+  subscription: 1018,
+  paymentInfo: 820,
 };
 
 function useViewportHeight(): number {
