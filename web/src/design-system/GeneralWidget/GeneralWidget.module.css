@@ -358,7 +358,7 @@
   }
 
   .articleProgressTablet .progressTitle {
-    font-size: var(--font-size-heading-h3);
+    font-size: 1.5rem;
     font-weight: 900;
     line-height: 1;
   }
@@ -1155,17 +1155,17 @@
 /* articleStableTabs, tablet: щільніша картка, щоб віджет не займав пів сторінки */
 @container general-widget-article (min-width: 44rem) and (max-width: 48.5rem) {
   .rootArticleStable:not(.rootArticleFullyCollapsed) .articleProgressTablet .progressSection {
-    gap: var(--space-large);
-    padding: var(--space-large) var(--space-2xlarge);
+    gap: var(--space-medium);
+    padding: var(--space-medium) var(--space-large);
   }
 
   .rootArticleStable:not(.rootArticleFullyCollapsed) .articleProgressTablet .progressBody {
-    gap: var(--space-large);
+    gap: var(--space-medium);
   }
 
   .rootArticleStable:not(.rootArticleFullyCollapsed) .form {
-    gap: var(--space-medium);
-    padding: var(--space-large) var(--space-2xlarge) var(--space-2xlarge);
+    gap: var(--space-xlarge);
+    padding: var(--space-xlarge) var(--space-large) var(--space-large);
   }
 
   .rootArticleStable:not(.rootArticleFullyCollapsed) .stablePane {
@@ -1174,11 +1174,11 @@
 
   /* Ширша колонка з фото → менше обрізається по боках (фото 4:5 не «зумиться») */
   .rootArticleStable:not(.rootArticleFullyCollapsed) .articleHeader {
-    flex: 1 1 54%;
+    flex: 1 1 50%;
   }
 
   .rootArticleStable:not(.rootArticleFullyCollapsed) .articleSide {
-    flex: 1 1 46%;
+    flex: 1 1 50%;
   }
 }
 

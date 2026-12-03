@@ -197,7 +197,7 @@ function ProjectPageCompact() {
       articleScrollNaturalLayout
       articleHero={heroLayout}
       articleStableTabs
-      articleAnimatedTabHeight
+      articleAnimatedTabHeight={!isTablet}
       onScrollToFull={scrollToTop}
       progress={PROGRESS}
       hero={{ src: HERO, alt: "Чисте небо" }}
